@@ -1,0 +1,312 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 30, 41, 59;
+  --background-start-rgb: 251, 251, 249;
+  --background-end-rgb: 251, 251, 249;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background-color: #FBFBF9;
+  font-family: var(--font-hind-siliguri), 'Hind Siliguri', 'Noto Sans Bengali', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid #16A34A;
+  outline-offset: 2px;
+}
+
+/* Hero Tagline Word-by-Word Reveal Animation */
+@keyframes wordReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Subtle Highlight Animation for "নিরাপদ লেনদেন" */
+@keyframes subtleHighlightGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.15);
+    background-color: rgba(254, 243, 199, 0.7);
+    border-color: rgba(245, 158, 11, 0.4);
+  }
+  50% {
+    box-shadow: 0 4px 14px 0 rgba(245, 158, 11, 0.35);
+    background-color: rgba(254, 243, 199, 0.95);
+    border-color: rgba(217, 119, 6, 0.7);
+  }
+}
+
+/* Container ambient breathing glow */
+@keyframes containerGlow {
+  0%, 100% {
+    box-shadow: 0 4px 20px -2px rgba(17, 66, 50, 0.06);
+    border-color: rgba(167, 243, 208, 0.8);
+  }
+  50% {
+    box-shadow: 0 8px 24px -2px rgba(17, 66, 50, 0.12);
+    border-color: rgba(110, 231, 183, 1);
+  }
+}
+
+.animate-tagline-container {
+  animation: containerGlow 4s ease-in-out infinite;
+}
+
+.animate-tagline-word {
+  display: inline-block;
+  opacity: 0;
+  animation: wordReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-safe-highlight {
+  display: inline-flex;
+  align-items: center;
+  animation: subtleHighlightGlow 3s ease-in-out infinite;
+}
+
+/* =========================================================================
+   GHIBLI-INSPIRED LIVING MOTION ANIMATIONS (60FPS Lightweight CSS)
+   ========================================================================= */
+
+/* 1. Cloud Drifting */
+@keyframes cloudDriftSlow {
+  0% {
+    transform: translateX(-18px);
+  }
+  50% {
+    transform: translateX(22px);
+  }
+  100% {
+    transform: translateX(-18px);
+  }
+}
+
+@keyframes cloudDriftMid {
+  0% {
+    transform: translateX(16px);
+  }
+  50% {
+    transform: translateX(-24px);
+  }
+  100% {
+    transform: translateX(16px);
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloudDriftSlow 32s ease-in-out infinite;
+}
+
+.animate-cloud-mid {
+  animation: cloudDriftMid 24s ease-in-out infinite;
+}
+
+/* 2. River Water Shimmer & Wave Flow */
+@keyframes riverShimmer {
+  0% {
+    opacity: 0.45;
+    transform: translateX(-6px) scaleY(0.98);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translateX(8px) scaleY(1.02);
+  }
+  100% {
+    opacity: 0.45;
+    transform: translateX(-6px) scaleY(0.98);
+  }
+}
+
+.animate-river-shimmer {
+  animation: riverShimmer 6s ease-in-out infinite;
+}
+
+/* 3. Tree Foliage & Palm Leaf Sway */
+@keyframes leafSway {
+  0% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes leafSwayAlt {
+  0% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-1.4deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-leaf-sway {
+  transform-origin: 30px 180px;
+  animation: leafSway 5s ease-in-out infinite;
+}
+
+.animate-leaf-sway-alt {
+  transform-origin: 80px 200px;
+  animation: leafSwayAlt 6s ease-in-out infinite;
+}
+
+/* 4. Awning Fabric Subtle Breeze */
+@keyframes awningBreeze {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.5px) scaleY(0.98);
+  }
+}
+
+.animate-awning-breeze {
+  transform-origin: top center;
+  animation: awningBreeze 4.5s ease-in-out infinite;
+}
+
+/* 5. Character Subtle Idle Breathing & Natural Posture */
+@keyframes sellerBreathe {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes buyerBreathe {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.6px);
+  }
+}
+
+.animate-seller-idle {
+  animation: sellerBreathe 4s ease-in-out infinite;
+}
+
+.animate-buyer-idle {
+  animation: buyerBreathe 4.4s ease-in-out infinite 0.6s;
+}
+
+/* 6. Handover / Shopping Bag Exchange Motion */
+@keyframes exchangeSway {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-2.2px) rotate(1.5deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.animate-exchange-bag {
+  transform-origin: 375px 330px;
+  animation: exchangeSway 3.6s ease-in-out infinite;
+}
+
+/* 7. Natural Eye Blink */
+@keyframes naturalBlink {
+  0%, 94%, 98%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.08);
+  }
+}
+
+.animate-natural-blink {
+  transform-origin: center;
+  animation: naturalBlink 5.5s infinite;
+}
+
+.animate-natural-blink-delayed {
+  transform-origin: center;
+  animation: naturalBlink 6.2s infinite 2.2s;
+}
+
+/* 8. Locomotive Steam Drift */
+@keyframes trainSteamDrift {
+  0% {
+    opacity: 0.7;
+    transform: translate(0, 0) scale(0.85);
+  }
+  50% {
+    opacity: 0.35;
+    transform: translate(-16px, -8px) scale(1.3);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-32px, -14px) scale(1.8);
+  }
+}
+
+.animate-steam-puff {
+  animation: trainSteamDrift 4s ease-out infinite;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .animate-tagline-word,
+  .animate-cloud-slow,
+  .animate-cloud-mid,
+  .animate-river-shimmer,
+  .animate-leaf-sway,
+  .animate-leaf-sway-alt,
+  .animate-awning-breeze,
+  .animate-seller-idle,
+  .animate-buyer-idle,
+  .animate-exchange-bag,
+  .animate-natural-blink,
+  .animate-natural-blink-delayed,
+  .animate-steam-puff {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .animate-tagline-container,
+  .animate-safe-highlight {
+    animation: none !important;
+  }
+}
